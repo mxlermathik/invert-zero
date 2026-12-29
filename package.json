@@ -1,0 +1,34 @@
+{
+  "name": "invert-zero",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --import-plugin -D import/no-cycle -D no-debugger --deny-warnings src scripts vite.config.ts && node scripts/check-imports.mjs",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:hardening": "node scripts/hardening.mjs",
+    "smoke": "node scripts/smoke.mjs && node scripts/scenes.mjs && node scripts/radio.mjs",
+    "test:audio": "node scripts/audio.mjs",
+    "test:sdk": "node scripts/sdk.mjs",
+    "test:race": "node scripts/race.mjs",
+    "test:breach": "node scripts/breach.mjs && node scripts/breach-worlds.mjs",
+    "test:frames": "node scripts/breach-frames.mjs",
+    "test:atmosphere": "node scripts/atmosphere.mjs",
+    "test:climb": "node scripts/climb.mjs && node scripts/daily.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "oxlint": "^1.99.0",
+    "playwright-core": "^1.55.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.7",
+    "vitest": "^4.0.1"
+  }
+}

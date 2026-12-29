@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin">
+    <meta name="theme-color" content="#070a15">
+    <title>INVERT // ZERO Radio</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <main class="player-panel">
+      <header>
+        <div><div class="eyebrow">INVERT // ZERO</div><h1>Radio</h1></div>
+        <a class="brand-link" href="https://open.spotify.com/" target="_blank" rel="noopener"><img src="/src/audio/spotify/Spotify_Full_Logo_White_RGB.svg?inline" alt="Spotify"></a>
+      </header>
+      <button id="sp-mini" aria-pressed="false" class="secondary" type="button" hidden>Mini player</button>
+      <section id="sp-transport" aria-label="Playback controls">
+        <div class="recording">
+          <div class="art"><img id="sp-cover" alt="Album cover" hidden><span id="sp-standby" aria-hidden="true">//</span></div>
+          <div class="track-copy">
+            <span class="eyebrow" id="sp-mode">BROWSER PLAYER</span>
+            <a id="sp-title" target="_blank" rel="noopener">No track selected</a>
+            <div id="sp-artist">Spotify Premium</div>
+          </div>
+        </div>
+        <div class="range-row">
+          <output id="sp-elapsed">0:00</output>
+          <input type="range" id="sp-seek" min="0" max="1" value="0" aria-label="Seek" disabled>
+          <output id="sp-duration">0:00</output>
+        </div>
+        <div class="player-controls">
+          <button type="button" class="quiet" id="sp-shuffle" aria-label="Shuffle" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24"><path d="M3 6h2c5 0 9 12 14 12h2m-4-4 4 4-4 4M3 18h2c5 0 9-12 14-12h2m-4-4 4 4-4 4"/></svg>
+          </button>
+          <button type="button" id="sp-previous" class="quiet" aria-label="Previous track" disabled>
+            <svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7z"/></svg>
+          </button>
+          <button type="button" id="sp-toggle" aria-label="Play" disabled>
+            <svg viewBox="0 0 24 24"><path id="sp-icon" d="M6 4v16l13-8Z"/></svg>
+          </button>
+          <button type="button" id="sp-next" class="quiet" aria-label="Next track" disabled>
+            <svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></svg>
+          </button>
+          <div class="volume">
+            <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+            <input id="sp-volume" aria-label="Spotify volume" type="range" min="0" max="100" value="35">
+          </div>
+        </div>
+      </section>
+      <p id="sp-status" role="status">Connect Premium for full playback or load a playlist in the embed.</p>
+      <div id="sp-signed-in" hidden>
+        <label for="sp-library">Your playlists</label>
+        <select id="sp-library"><option value="">Choose a playlist</option></select>
+      </div>
+      <form id="sp-form">
+        <label for="sp-playlist">Playlist link, URI or ID</label>
+        <div class="field-row">
+          <input id="sp-playlist" type="text" spellcheck="false" autocomplete="off" placeholder="open.spotify.com/playlist/…" maxlength="2048">
+          <button id="sp-start" type="submit">Load embed</button>
+        </div>
+      </form>
+      <div id="sp-embed" hidden></div>
+      <div class="account-row">
+        <button id="sp-connect" type="button">Connect Spotify</button>
+        <button id="sp-disconnect" type="button" class="secondary" hidden>Disconnect</button>
+        <button id="sp-fallback" type="button" class="text" hidden>Use embed</button>
+      </div>
+      <details id="settings" open>
+        <summary>Connection settings</summary>
+        <label for="sp-client">Client ID</label>
+        <div class="field-row">
+          <input id="sp-client" type="text" spellcheck="false" autocomplete="off" maxlength="128" aria-describedby="sp-hint">
+          <button id="sp-default" type="button" class="secondary">Reset</button>
+        </div>
+        <p id="sp-hint">Add this redirect URI to your <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Developer Dashboard ↗</a></p>
+        <code id="sp-redirect"></code>
+        <p class="privacy">This standalone player connects directly to Spotify for playback and playlists.
+          The public Client ID stays in this browser. Sign-in tokens stay in this tab.
+          Disconnect to erase the session. You can also <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener">revoke access ↗</a>.</p>
+      </details>
+    </main>
+    <script type="module" src="/src/audio/spotify/PlayerPage.ts"></script>
+  </body>
+</html>

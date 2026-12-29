@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "leaderboard": {
+    "ranked": {
+      "speedrun": [84.85, 85.35],
+      "endless": [{ "seed": 0, "height": 284.125 }],
+      "daily": { "20261227": 287.6 }
+    },
+    "unranked": [
+      { "mode": "endless", "seed": 2026, "height": 134.2, "mutators": { "noCheckpoints": true, "doubleDash": false } }
+    ]
+  },
+  "session": {
+    "modesPlayed": ["speedrun", "endless"],
+    "respawns": 3,
+    "fallOutCount": 2,
+    "fallOuts": [
+      { "mode": "endless", "sector": 1, "height": -14.8 },
+      { "mode": "endless", "sector": 7, "height": 133 }
+    ]
+  }
+}

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070a15" />
+    <meta name="referrer" content="strict-origin" />
+    <title>INVERT // ZERO</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  </head>
+  <body data-state="MENU">
+    <canvas id="world" aria-label="INVERT // ZERO 3D course"></canvas>
+    <div id="vignette"></div>
+    <main id="menu" class="screen">
+      <div id="scene-quick" role="group" aria-label="Environment">
+        <span id="menu-scene">Neon Brutalism</span>
+        <button data-environment="neon" aria-label="Neon Brutalism" aria-keyshortcuts="1">1</button>
+        <button data-environment="park" aria-label="Urban Park" aria-keyshortcuts="2">2</button>
+        <button data-environment="solar" aria-label="Solar Atrium" aria-keyshortcuts="3">3</button>
+      </div>
+      <div class="hero">
+        <h1 aria-label="INVERT // ZERO">
+          <svg class="wordmark" viewBox="0 0 618 215" aria-hidden="true">
+            <defs>
+              <path id="letter-e" d="M0 0H96V23H29V39H86V60H29V77H96V100H0Z"/>
+              <path id="letter-r" fill-rule="evenodd" d="M0 0H89L106 17V52L90 67H83L110 100H75L50 68H29V100H0ZM29 23V46H72L77 41V28L72 23Z"/>
+            </defs>
+            <g fill="currentColor" transform="translate(18 0) skewX(-10)">
+              <path d="M0 0H29V100H0ZM42 0H73L121 57V0H149V100H120L70 41V100H42Z"/>
+              <path d="M156 0H189L216 69L243 0H275L231 100H199Z"/>
+              <use href="#letter-e" x="280"/>
+              <use href="#letter-r" x="388"/>
+              <path d="M500 0H596V25H562V100H533V25H500Z"/>
+            </g>
+            <g fill="currentColor" transform="translate(18 114) skewX(-10)">
+              <path fill="#00f0ff" d="M31 0H67L35 100H-1ZM84 0H120L88 100H52Z"/>
+              <path d="M136 0H239V22L179 76H239V100H133V78L193 24H136Z"/>
+              <use href="#letter-e" x="252"/>
+              <use href="#letter-r" x="361"/>
+              <path fill-rule="evenodd" d="M499 0H576L596 20V80L576 100H499L479 80V20ZM515 24L508 31V69L515 76H560L567 69V31L560 24Z"/>
+            </g>
+          </svg>
+        </h1>
+        <div class="mode-choices" role="group" aria-label="Game mode">
+          <button data-mode="speedrun" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8.1"/><path d="M9 2h6m-3 0v3m6.3 2.6 2-2M12 9v5l3 2"/></svg>
+            SPEEDRUN (01–05)
+          </button>
+          <button data-mode="endless" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C8 5 2 5 2 12s6 7 10 0 10-7 10 0-6 7-10 0Z"/></svg>
+            ENDLESS CLIMB
+          </button>
+          <button data-mode="daily" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-12 6 2 2 4-5"/></svg>
+            DAILY CLIMB
+          </button>
+          <button data-mode="breach" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6M10 12h4"/></svg>
+            BREACH
+          </button>
+        </div>
+        <div class="start-row">
+          <button type="button" class="primary" id="play">PLAY<span class="chevrons"></span></button>
+          <button class="record" id="menu-records" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M5 3h14v5a7 7 0 0 1-14 0ZM5 5H1v2a6 6 0 0 0 6 6m12-8h4v2a6 6 0 0 1-6 6m-5 2v6m-5 0h10"/>
+            </svg>
+            <span><span class="overline" id="record-label">BEST TIME</span><strong id="best-time">--:--.--</strong><span class="records-link">Local records ↗</span></span>
+          </button>
+          <div class="breach-options" hidden>
+            <span class="overline" id="breach-goal"></span>
+            <button type="button" data-breach-endless aria-pressed="false">Endless Breach</button>
+          </div>
+        </div>
+        <div class="climb-options" hidden>
+          <div id="menu-seed" class="seed" hidden></div>
+          <div class="mutators" role="group" aria-label="Run mutators"></div>
+        </div>
+        <p class="breach-options breach-brief" hidden>Clear the drones or rush ahead. Slash armored stalkers for Pulse energy.</p>
+      </div>
+      <div class="controls">
+        <span><kbd>WASD</kbd> Move</span>
+        <span><i class="mouse"></i> Look</span>
+        <span><kbd>Space</kbd> Jump</span>
+        <span><kbd>Shift</kbd> Dash</span>
+        <span class="flip-control"><kbd>E</kbd><b>/</b><i class="mouse left"></i> Flip</span>
+        <span class="breach-options" hidden><kbd>LMB</kbd> Attack</span>
+        <span class="breach-options" hidden><kbd>1 / 2</kbd> <kbd>Q</kbd> Wheel · Switch</span>
+        <span class="breach-options" hidden><kbd>RMB</kbd> Air focus</span>
+        <span><kbd>M</kbd><span id="menu-radio">Radio on</span></span>
+        <span><kbd>Esc</kbd> Settings</span>
+      </div>
+    </main>
+    <section id="hud" class="screen" hidden>
+      <svg id="speedlines" viewBox="-500 -500 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div id="impact"></div>
+      <div id="focus-shade"></div>
+      <div id="ring-flash" aria-hidden="true"></div>
+      <div class="timing">
+        <div class="sector"><span id="hud-mode"></span><i class="slashes"></i> <span id="sector"></span></div>
+        <div class="clock"><time id="timer">00:00.00</time><span id="delta"></span></div>
+        <div class="combat-stats">
+          <strong id="breach-score">0</strong><span>PTS</span>
+          <div id="breach-threats"></div>
+          <div class="shield">Shield <div class="meter"><i id="breach-shield"></i></div></div>
+        </div>
+        <div id="ghost-gap" hidden>
+          <div class="gap-track"><i></i></div><span id="gap-label"></span>
+        </div>
+        <div id="run-modifiers" hidden></div>
+      </div>
+      <div class="motion">
+        <span id="gravity">DOWN</span>
+        <div><span id="speed">0.0</span><span class="unit">u/s</span></div>
+      </div>
+      <div class="altimeter">
+        <div id="alt-toast" role="status"></div>
+        <div>ALT <strong id="altitude">0.0 m</strong></div>
+        <div><span id="alt-label">BEST ALT</span> <span id="best-altitude">0.0 m</span></div>
+      </div>
+      <div id="reticle"><i></i><b></b></div>
+      <div id="combat-reticle">
+        <svg id="focus-ring" viewBox="0 0 52 52" role="meter" aria-label="Air focus"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <circle cx="26" cy="26" r="23"/>
+          <circle id="focus-level" cx="26" cy="26" r="23" pathLength="1" stroke-dasharray="1" transform="rotate(-90 26 26)"/>
+        </svg>
+        <svg id="hitmarker" viewBox="0 0 52 52" aria-hidden="true">
+          <path d="M10 10l8 8m16 16l8 8m0-32-8 8M18 34l-8 8"/>
+        </svg>
+      </div>
+      <div id="breach-damage"></div>
+      <div id="breach-inventory" role="group" aria-label="Weapons · Q or wheel to switch">
+        <div id="pulse-panel" class="weapon-slot" aria-current="true">
+          <div class="slot-heading">
+            <kbd>1</kbd>
+            <svg viewBox="0 0 36 24" aria-hidden="true">
+              <path d="M2 5h4V3h5v2h18V3h3v2h2v7H20l-2 5h-6l-1 5H3l3-10H2zm11 7-1 3h4l1-3z" fill-rule="evenodd"/>
+            </svg>
+            <span>Pulse</span><strong id="pulse-energy">12</strong>
+          </div>
+          <div class="meter"><i id="pulse-charge"></i></div>
+        </div>
+        <div id="sword-panel" class="weapon-slot" aria-current="false">
+          <div class="slot-heading">
+            <kbd>2</kbd>
+            <svg viewBox="0 0 36 24" aria-hidden="true">
+              <path d="m12 13 22-12-4 6-16 9zM8 11l2-1 7 10-2 1zM2 20l7-5 2 3-7 5z"/>
+            </svg>
+            <span>Sword</span><strong id="sword-status">Ready</strong>
+          </div>
+          <div class="meter"><i id="sword-charge"></i></div>
+        </div>
+      </div>
+      <div id="guide"><i></i><span id="guide-text"></span></div>
+      <div id="toast" role="status"></div>
+      <div id="scene-toast" role="status"></div>
+      <div id="radio-hud">
+        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span id="hud-track"></span><kbd>M</kbd>
+      </div>
+      <div class="abilities">
+        <div><span><kbd>E</kbd> Flip</span><div class="meter"><i id="flip-meter"></i></div></div>
+        <div><span><b id="dash-count" hidden></b> Dash <kbd>Shift</kbd></span><div class="meter"><i id="dash-meter"></i></div></div>
+      </div>
+    </section>
+    <section id="paused" class="screen overlay" hidden>
+      <div class="panel pause-panel">
+        <header>
+          <h2><i class="slashes"></i> PAUSED</h2>
+          <div class="run-summary"><span id="paused-cp"></span><time id="paused-time"></time></div>
+          <button id="pause-records" class="minor" aria-haspopup="dialog">Records</button>
+          <button id="resume" class="primary small"><span id="resume-label">RESUME</span><span class="chevrons"></span></button>
+        </header>
+        <div class="pause-mode">
+          <div class="mode-choices" role="group" aria-label="Game mode">
+            <button data-mode="speedrun">SPEEDRUN (01–05)</button>
+            <button data-mode="endless">ENDLESS CLIMB</button>
+            <button data-mode="daily">DAILY CLIMB</button>
+            <button data-mode="breach">BREACH</button>
+          </div>
+          <div class="mode-info" role="status">
+            <span id="pause-seed" class="seed" hidden></span>
+            <span id="mode-note" class="seed"></span>
+          </div>
+          <div id="seed-share" class="seed" hidden>
+            <code id="seed-link"></code>
+            <button type="button" id="copy-seed">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="9" rx="1"/><path d="M3 11H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1"/></svg>
+              <span id="copy-status" role="status">Copy link</span>
+            </button>
+          </div>
+        </div>
+        <div class="mutators" role="group" aria-label="Run mutators" hidden></div>
+        <div class="breach-options" hidden>
+          <button type="button" data-breach-endless aria-pressed="false">Endless Breach</button>
+          <span>1 Pulse · 2 Sword · Q / wheel switch · LMB attack · Hold RMB in air to focus · E flip &amp; recharge</span>
+        </div>
+        <div class="environment-head">
+          <h3 id="world-heading">Environment</h3>
+          <div class="day-cycle" role="group" aria-labelledby="cycle-label">
+            <span id="cycle-label">Day / night</span>
+            <button type="button" data-cycle="time-based">Time-based</button>
+            <button type="button" data-cycle="altitude-based">Altitude-based</button>
+          </div>
+          <button type="button" id="photo-mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg>
+            Photo mode
+          </button>
+        </div>
+        <div class="scene-choices" role="group" aria-labelledby="world-heading">
+          <button data-environment="neon" aria-keyshortcuts="1"><kbd>1</kbd>Neon Brutalism</button>
+          <button data-environment="park" aria-keyshortcuts="2"><kbd>2</kbd>Urban Park</button>
+          <button data-environment="solar" aria-keyshortcuts="3"><kbd>3</kbd>Solar Atrium</button>
+        </div>
+        <div class="pause-columns">
+        <section>
+          <h3>Settings</h3>
+          <div class="settings">
+          <label for="sensitivity">Mouse sensitivity <input id="sensitivity" type="range" min="0.2" max="3" step="0.05"><output id="sensitivity-value"></output></label>
+          <label for="fov">Field of view <input type="range" id="fov" min="75" max="110" step="1"><output id="fov-value"></output></label>
+          <label for="volume">Master volume <input type="range" id="volume" min="0" max="1" step="0.01"><output id="volume-value"></output></label>
+          <label class="switch">Head bobbing <input type="checkbox" id="headBob"><span></span></label>
+          <div class="ghost-row">
+            <label class="switch">Ghost &amp; live gap <input type="checkbox" id="ghost"><span></span></label>
+            <button id="pause-ghost" class="text-btn" aria-haspopup="dialog">Share ghost ↗</button>
+          </div>
+          <div class="feedback-options" role="group" aria-label="Visual feedback">
+            <label class="switch">Screen shake <input type="checkbox" id="screenShake"><span></span></label>
+            <label class="switch">FOV &amp; lines <input type="checkbox" id="speedEffects"><span></span></label>
+            <label class="switch">Edge flashes <input type="checkbox" id="flashes"><span></span></label>
+          </div>
+          <div class="intensities">
+            <label for="shakeStrength">Shake strength <output id="shakeStrength-value"></output>
+              <input id="shakeStrength" type="range" min="0" max="1" step="0.01">
+            </label>
+            <label for="ringBrightness">Ring flash <output id="ringBrightness-value"></output>
+              <input id="ringBrightness" aria-label="Ring flash brightness" type="range" min="0" max="1" step="0.01">
+            </label>
+          </div>
+          </div>
+          <div class="actions">
+            <button id="respawn"><span id="respawn-label">Respawn at checkpoint</span> <kbd>R</kbd></button>
+            <button id="restart">Restart run <kbd>F</kbd></button>
+          </div>
+        </section>
+        <section id="radio" aria-label="Radio">
+          <div class="radio-head">
+            <h3><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Radio</h3>
+            <button id="radio-toggle" aria-keyshortcuts="M"><kbd>M</kbd><span id="radio-power"></span><i></i></button>
+          </div>
+          <div class="sources" role="group" aria-label="Radio source">
+            <button data-source="synth">Synth</button>
+            <button data-source="local">Local</button>
+            <button data-source="spotify">Spotify</button>
+            <button data-source="youtube">YouTube Music</button>
+          </div>
+          <p id="external-radio" role="status" hidden></p>
+          <div id="source-synth" class="radio-source" role="group" aria-label="Instrumental stations">
+            <button data-station="drift"><span>01</span>Lo-Fi Synth Drift<small>78 BPM</small></button>
+            <button data-station="tape"><span>02</span>Ambient Tape Pads<small>62 BPM</small></button>
+            <button data-station="pulse"><span>03</span>Minimal Pulse<small>112 BPM</small></button>
+          </div>
+          <div id="source-local" class="radio-source" hidden>
+            <label id="local-drop" for="local-file">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>
+              <strong>Choose or drop an audio file</strong>
+              <small>MP3 · WAV · OGG</small>
+              <input id="local-file" type="file" accept=".mp3,.ogg,.wav,audio/mpeg,audio/ogg,audio/wav">
+            </label>
+            <div class="local-info" id="local-info" hidden>
+              <span id="local-title"></span>
+              <div><input id="local-seek" aria-label="Local playback position" type="range" min="0" max="1" step="0.01"><output id="local-clock"></output></div>
+            </div>
+            <p id="local-message" role="status">Stays on this device. Loops until you turn the radio off.</p>
+          </div>
+          <div id="source-spotify" class="radio-source" hidden>
+            <label for="spotify-client">Spotify Client ID</label>
+            <div class="radio-row">
+              <input type="text" autocomplete="off" id="spotify-client" maxlength="128" spellcheck="false">
+              <button id="reset-client" class="minor">Reset</button>
+            </div>
+            <label for="spotify-list">Playlist link, URI or ID <span>Optional</span></label>
+            <input id="spotify-list" type="text" maxlength="2048" placeholder="open.spotify.com/playlist/…" spellcheck="false" autocomplete="off">
+            <a class="source-action" id="open-spotify" href="/spotify.html" target="_blank" rel="noopener">Open radio player ↗</a>
+            <p id="spotify-message" role="status"></p>
+            <code id="spotify-redirect"></code>
+          </div>
+          <div id="source-youtube" class="radio-source" hidden>
+            <label for="youtube-list">Playlist link or ID</label>
+            <input type="text" autocomplete="off" id="youtube-list" maxlength="2048" spellcheck="false" placeholder="music.youtube.com/playlist?list=…">
+            <div class="radio-row">
+              <button id="load-youtube" class="source-action">Load player</button>
+              <a id="open-youtube" target="_blank" rel="noopener">Open in YouTube Music ↗</a>
+            </div>
+            <p id="youtube-message" role="status"></p>
+            <div id="youtube-slot" hidden></div>
+          </div>
+          <div class="settings" id="music-level">
+            <label for="radio-volume">Radio volume <input id="radio-volume" type="range" min="0" max="1" step="0.01"><output id="radio-volume-value"></output></label>
+          </div>
+        </section>
+        </div>
+        <footer>
+          <button class="text-btn" id="back">Main menu</button>
+          <button class="text-btn" id="export-playtest" title="Download local records and session stats">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>
+            Export playtest JSON
+          </button>
+          <button class="text-btn danger" id="clear-best">Reset times &amp; PB ghost</button>
+        </footer>
+        <p id="export-error" role="alert" hidden>Download unavailable. Allow downloads and try again.</p>
+      </div>
+    </section>
+    <aside id="photo-controls" hidden aria-label="Photo mode controls">
+      <div class="photo-strip">
+        <strong><i class="slashes"></i> PHOTO MODE</strong>
+        <button id="photo-exit" aria-keyshortcuts="Escape">Back to pause <kbd>Esc</kbd></button>
+      </div>
+      <div class="photo-strip">
+        <span><kbd>WASD</kbd> Fly <b id="photo-speed"></b></span>
+        <span><kbd>Q E</kbd> Down / up</span>
+        <span><kbd>Shift</kbd> Faster</span>
+        <span><kbd>Drag / arrows</kbd> Look</span>
+        <span><kbd>Wheel</kbd> FOV <b id="photo-fov"></b></span>
+        <button id="photo-level" aria-keyshortcuts="L">Level <kbd>L</kbd></button>
+        <button id="photo-reset" aria-keyshortcuts="Home">Reset camera &amp; FOV <kbd>Home</kbd></button>
+        <button id="photo-hide" aria-keyshortcuts="H">Toggle HUD <kbd>H</kbd></button>
+      </div>
+    </aside>
+    <template id="mutator-controls">
+      <button data-mutator="noCheckpoints" aria-pressed="false" title="Falls and R restart from sector 01">No checkpoints</button>
+      <button data-mutator="doubleDash" aria-pressed="false" title="Two consecutive dashes per cooldown">Double dash</button>
+      <span class="rank-status"></span>
+    </template>
+    <dialog id="records" class="panel records-panel" aria-labelledby="records-title">
+      <header>
+        <h2 id="records-title"><i class="slashes"></i> LOCAL RECORDS</h2>
+        <form method="dialog"><button class="minor" autofocus>Close</button></form>
+      </header>
+      <h3 class="record-group">Ranked <small>No mutators</small></h3>
+      <div class="daily-record">
+        <span>DAILY CLIMB<small id="records-day"></small></span><strong id="records-daily"></strong>
+      </div>
+      <table aria-label="Ranked top five without mutators">
+        <thead><tr><th>#</th><th>Speedrun</th><th>Endless</th><th>Seed</th></tr></thead>
+        <tbody id="rankings"></tbody>
+      </table>
+      <p class="seed" id="records-info"></p>
+      <h3 class="record-group">Unranked <small>Mutator runs · This session</small></h3>
+      <p class="seed" id="unranked-empty">No unranked peaks yet.</p>
+      <ul id="unranked-runs" aria-label="Recent unranked attempts"></ul>
+      <h3 class="record-group">Playtest JSON <small>Local file · v1 or v2</small></h3>
+      <input id="playtest-file" type="file" accept=".json,application/json" hidden>
+      <button class="minor" id="import-playtest">Import report</button>
+      <button class="minor" id="convert-playtest" hidden>Download v2</button>
+      <p class="seed" id="import-status" role="status">Preview only. Your records and session stay unchanged.</p>
+    </dialog>
+    <dialog id="ghost-dialog" class="panel" aria-labelledby="ghost-title">
+      <header>
+        <h2 id="ghost-title"><i class="slashes"></i> SPEEDRUN GHOST</h2>
+        <form method="dialog"><button class="minor">Close</button></form>
+      </header>
+      <p>Copy your personal best or paste a friend’s recording. A guest replaces the on-course ghost for this session. Times and splits still compare with your own best.</p>
+      <label for="ghost-code" class="overline">Base64 recording · 01–05</label>
+      <textarea id="ghost-code" aria-describedby="ghost-status" rows="4" placeholder="Paste a ghost here" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="ghost-buttons">
+        <button id="copy-ghost" class="minor">Copy my PB</button>
+        <button id="import-ghost" class="minor">Use guest</button>
+        <button id="remove-ghost" class="minor">Remove guest</button>
+      </div>
+      <p id="ghost-status" role="status"></p>
+    </dialog>
+    <aside id="youtube-dock" hidden aria-label="YouTube playlist player"></aside>
+    <section id="finished" class="screen overlay" hidden>
+      <div class="panel finish-panel">
+        <div class="sector"><i class="slashes"></i> <span id="finish-heading">APEX REACHED</span></div>
+        <h2 id="final-time"></h2>
+        <strong id="result-message"></strong>
+        <div id="breach-summary" hidden></div>
+        <table id="split-table">
+          <thead><tr><th>Sector</th><th>Time</th><th>Split</th><th>vs PB</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+        <p id="save-warning" hidden>Storage unavailable. The full record is available for this session only.</p>
+        <button id="again" class="primary"><span id="again-label">RACE AGAIN</span> <span class="chevrons"></span></button>
+        <div class="finish-actions">
+          <button class="text-btn" id="end-menu">Main menu</button>
+          <button class="text-btn" id="finish-ghost" aria-haspopup="dialog">Share ghost ↗</button>
+        </div>
+      </div>
+    </section>
+    <div id="error" class="screen overlay" role="alert" hidden></div>
+    <script type="module" src="/src/entry.ts"></script>
+  </body>
+</html>

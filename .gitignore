@@ -1,0 +1,38 @@
+node_modules/
+dist/
+.cache/
+.DS_Store
+
+# Local environment, including mode-specific Vite files
+.env
+.env.*
+!.env.example
+
+# Local release audits and exports
+Fundbericht.md
+scan.py
+*.zip
+
+# Generated QA output and browser traces
+/qa/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+*.log
+*.har
+soundcheck.wav
+
+# Local tools and compiled binaries
+__pycache__/
+*.pyc
+*.exe
+*.dll
+*.dylib
+*.so
+*.so.*
+*.node
+ffmpeg
+ffmpeg-*
+ffprobe
+ffprobe-*

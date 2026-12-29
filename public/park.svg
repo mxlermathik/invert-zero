@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 110">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#57abc4"/><stop offset=".62" stop-color="#ffda91"/><stop offset="1" stop-color="#ffe8b1"/></linearGradient>
+  <g id="tree"><path stroke="#3a4544" stroke-width="3" d="M0 0v-30"/><path fill="#477244" d="M-18-22l-5-14 9-16 17-4 14 9 5 17-10 11-16 4z"/><path fill="#92af4e" d="M-12-47l10-17 19 1 11 14-7 12-19 7-13-5z"/><path fill="#bfd257" d="M0-57l8-8 12 4 6 13-16 2z"/></g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h300v110H0z"/>
+ <circle cx="221" cy="39" r="30" fill="#fff3ba"/>
+ <path fill="#d0bc93" d="M0 39h28v21h20V17h20v42h39V28h11v44h54V53h11v20h40V62h7v7h39V26h17v24h14v60H0z"/>
+ <path fill="#ae9781" d="M88 51h16v33H88zm179-18h15v42h-15zM121 60h21v25h-21z"/>
+ <path fill="#90aa52" d="M0 80l204-13 96 10v33H0z"/>
+ <path fill="#f3c27b" d="M215 68q26 3 6 9t-6 33h58q-48-18-38-28t-20-14z"/>
+ <use href="#tree" transform="translate(202 70) scale(.46)"/>
+ <use href="#tree" transform="translate(147 85) scale(.92)"/>
+ <use href="#tree" transform="translate(256 79) scale(.76)"/>
+ <use href="#tree" transform="translate(289 94) scale(1.25)"/>
+ <use href="#tree" transform="translate(169 83) scale(.66)"/>
+ <path stroke="#123b37" stroke-width="2" fill="none" d="M194 83V43h10m40 44V58h-9"/>
+ <path stroke="#fff4b8" stroke-width="3" d="M197 45h7m-65 16h-5m108 0h-7"/>
+ <path stroke="#3c6348" stroke-width="6" d="M0 83h204m41 7h55"/>
+</svg>

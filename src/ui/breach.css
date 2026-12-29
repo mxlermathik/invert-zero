@@ -1,0 +1,107 @@
+.mode-choices [data-mode=breach] svg { color: #ff9168 }
+.mode-choices [data-mode=breach][aria-pressed=true] {
+  color: #ffb389; border-color: #ff9369cf; background: #351c1bef; box-shadow: inset 0 -2px #ff9168
+}
+.breach-selected .flip-control :is(b, i) { display: none }
+.breach-brief {
+  position: absolute; top: calc(100% + 2.2cqw); font-size: clamp(12px, 2.55cqw, 18px);
+  color: #d3e6fb; line-height: 1.4; text-shadow: 0 2px 6px #020613;
+}
+#breach-goal { color: #ffb389; text-transform: uppercase; margin-bottom: .6em }
+[data-breach-endless] {
+  display: inline-flex; align-items: center; gap: .63em; color: #e4ecff; font-weight: 600;
+  font-size: 13px; white-space: nowrap; padding-block: 4px;
+}
+.hero [data-breach-endless] { font-size: clamp(12px, 2.72cqw, 20px) }
+[data-breach-endless]::before {
+  content: ''; width: 2.1em; height: 1.2em; border-radius: 2em; background: #465069;
+  background-image: radial-gradient(circle at .6em 50%, #fff .38em, transparent .43em);
+}
+[data-breach-endless][aria-pressed=true]::before {
+  background: radial-gradient(circle at 1.5em 50%, #1b1421 .38em, transparent .43em), #ffac80;
+}
+[data-breach-endless]:hover { color: #ffbc92 }
+#paused .breach-options {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px 24px; color: #c3d6ec;
+  margin: -4px 0 12px; font-size: 12px;
+}
+#breach-summary { margin: 18px 0 30px; color: #d3e6fb }
+body:not([data-breach]) :is(.combat-stats, #combat-reticle, #breach-inventory, #breach-damage, #focus-shade),
+body[data-breach] :is(.timing .clock, .altimeter) { display: none }
+.combat-stats, #breach-inventory {
+  text-transform: uppercase; font: 650 clamp(11px, .92vw, 16px)/1.25 var(--mono);
+  letter-spacing: .1em; color: #bdd9ed;
+}
+.combat-stats { margin-top: 6px }
+.combat-stats strong { font-size: 2.45em; color: white; margin-right: .25em; letter-spacing: -.05em }
+#breach-threats {
+  margin-top: 5px; background: #100e20c7; color: #ffab83; width: fit-content; padding: 5px 9px;
+  border-left: 2px solid currentColor;
+}
+#breach-threats.clear { color: #65ffc4 }
+.shield { margin-top: 9px; display: flex; align-items: center; gap: .75em; font-size: .9em }
+.shield .meter { width: 7em; height: 7px; mask: repeating-linear-gradient(90deg, black 0 calc(25% - 3px), transparent 0 25%) }
+#breach-shield { background: #99f5ff }
+#breach-damage { position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 15vh #ff482ec4 }
+#breach-inventory {
+  position: absolute; bottom: 5.3vh; right: var(--hud-inset);
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; letter-spacing: .035em;
+}
+.weapon-slot {
+  --accent: var(--cyan);
+  min-width: 12em; padding: .55em .75em .75em; color: #b7c7da; background: #070e20dc;
+  border-top: 2px solid #718398; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+}
+#sword-panel { --accent: #d7a4ff }
+.weapon-slot[aria-current=true] {
+  background: linear-gradient(115deg, color-mix(in srgb, var(--accent) 23%, #071021), #060d20ed 90%);
+  color: white; border-color: var(--accent); transform: translateY(-4px);
+}
+.slot-heading { display: flex; align-items: center; gap: .5em; margin-bottom: .6em; height: 1.8em }
+.slot-heading kbd { font: inherit; padding: 0; min-width: 1.6em; height: 1.6em; border-radius: 2px }
+.slot-heading svg { fill: currentColor; width: 2em }
+.slot-heading strong { margin-left: auto; letter-spacing: 0 }
+#pulse-energy { font-size: 1.5em }
+#sword-status { min-width: 5ch; text-align: right; font-size: .85em }
+.weapon-slot[aria-current=true] svg { color: var(--accent) }
+.weapon-slot[aria-current=true] kbd { background: var(--accent); color: #051024; text-shadow: none }
+.weapon-slot .meter { height: 5px }
+.weapon-slot .meter i { background: var(--accent); box-shadow: 0 0 7px var(--accent) }
+.weapon-slot[aria-current=false] .meter i { opacity: .6 }
+#pulse-panel .meter { mask: repeating-linear-gradient(90deg, black 0 calc(100% / 12 - 2px), transparent 0 calc(100% / 12)) }
+#combat-reticle {
+  position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 2px #030816);
+}
+#hitmarker { position: absolute; inset: 0; stroke: white; stroke-width: 2.4; fill: none; opacity: 0 }
+#hitmarker.kill { stroke: #ff8e5e; stroke-width: 3.6 }
+#focus-ring { position: absolute; inset: 0; fill: none; stroke: #061928ba; stroke-width: 2.6 }
+#focus-level { stroke: #88faff; stroke-width: 1.7; opacity: .76 }
+#focus-ring.focused #focus-level { stroke-width: 2.6; opacity: 1; filter: drop-shadow(0 0 2px #2ce3ff) }
+#focus-ring.low #focus-level { stroke: var(--gold) }
+#focus-shade {
+  position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 9vh #36dff934;
+  background: radial-gradient(ellipse at center, transparent 39%, #02193230 65%, #010b21a8 104%);
+}
+@media (max-width: 900px) {
+  #breach-inventory { font-size: 10px }
+  .weapon-slot { min-width: 9.8em }
+  .slot-heading svg { display: none }
+}
+@media (max-width: 700px) {
+  #breach-inventory { bottom: calc(5.3vh + 42px) }
+  body[data-breach] #radio-hud { bottom: calc(5.3vh + 42px); max-width: calc(100vw - 250px) }
+}
+@media (max-width: 550px) {
+  .combat-stats strong { font-size: 1.8em }
+}
+@media (min-width: 701px) and (max-width: 815px) {
+  .pause-mode .mode-choices button { font-size: 10px }
+  .pause-mode { flex-wrap: wrap; gap: 7px }
+}
+@media (max-width: 480px) {
+  .pause-mode .mode-choices { grid-template-columns: 1fr 1fr }
+}
+@media (max-height: 540px) {
+  .hero:has(.breach-options:not([hidden])) { top: 42% }
+}

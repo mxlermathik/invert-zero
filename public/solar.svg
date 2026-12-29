@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 110">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#153160"/><stop offset=".66" stop-color="#7fdafa"/><stop offset=".81" stop-color="#fff"/><stop offset="1" stop-color="#5280b5"/></linearGradient>
+  <radialGradient id="sun"><stop stop-color="#fff"/><stop offset=".29" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="metal"><stop stop-color="#6697c2"/><stop offset=".55" stop-color="#b5ecff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h300v110H0z"/>
+ <circle cx="243" cy="32" r="39" fill="url(#sun)"/>
+ <path stroke="#fff" opacity=".8" d="M182 32h111m-72-19h2m-15 28h1m83-25h2M98 22h1m29 15h2m11-28h1m-21 6h2"/>
+ <g transform="rotate(-13,205,60)">
+  <ellipse cx="198" cy="57" rx="131" ry="17" stroke="url(#metal)" stroke-width="7" fill="none"/>
+  <ellipse cx="198" cy="57" rx="131" ry="13" stroke="#426988" stroke-width="3" fill="none"/>
+ </g>
+ <path fill="#315170" d="M155 110V22h15V9h10v28h22V17h14v93z"/>
+ <path fill="url(#metal)" d="M156 13h13v97h-13zm42 9h12v88h-12z"/>
+ <path stroke="#ffc767" stroke-width="3.5" d="M156 28h14m28 61h14"/>
+ <path stroke="#9abdda" stroke-width="5" d="M128 110l30-54 53 7 28 47" fill="none"/>
+ <ellipse cx="185" cy="58" rx="49" ry="12" stroke="url(#metal)" fill="none" stroke-width="7"/>
+ <ellipse cx="185" cy="54" rx="50" ry="13" stroke="#fff" fill="none" stroke-width="2"/>
+ <path stroke="#406281" stroke-width="2" d="M158 40h8m-8 5h8m35-6h7m-7 5h7"/>
+</svg>
